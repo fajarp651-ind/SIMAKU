@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-screen place-items-center bg-[#f3f4f6] px-4">
+    <main className="themed-page grid min-h-screen place-items-center bg-[#f3f4f6] px-4">
       <div className="text-center">
         <p className="text-7xl font-bold text-[#176B45]">404</p>
         <h1 className="mt-4 text-xl font-bold">Halaman tidak ditemukan</h1>

@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f4f6;
+  color-scheme: light;
+  --background: #f8fafc;
   --foreground: #263238;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #e5e7eb;
+  --muted: #6b7280;
+  --chart-grid: #e5e7eb;
+  --chart-label: #6b7280;
+  --brand-royal: #1e40af;
+  --brand-teal: #0d9488;
+  --brand-gradient: linear-gradient(135deg, var(--brand-royal), var(--brand-teal));
+  --page-background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
 }
 
 @theme inline {
@@ -12,9 +23,213 @@
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background: var(--page-background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+.app-shell,
+.auth-page,
+.themed-page {
+  background: var(--page-background);
+}
+
+.app-sidebar {
+  background: linear-gradient(155deg, #1e40af 0%, #0d9488 100%);
+}
+
+.app-brand-mark {
+  box-shadow: 0 8px 24px rgb(18 38 92 / 18%);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.app-brand-mark:hover {
+  transform: translateY(-2px) rotate(-4deg);
+  box-shadow: 0 12px 28px rgb(18 38 92 / 28%);
+}
+
+.app-nav-link {
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.app-nav-link:hover {
+  transform: translateX(3px);
+}
+
+.app-nav-link svg {
+  transition: transform 180ms ease;
+}
+
+.app-nav-link:hover svg {
+  transform: scale(1.08);
+}
+
+.app-header,
+.user-avatar {
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+
+.app-header::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--brand-gradient);
+  content: "";
+  pointer-events: none;
+}
+
+.app-route-transition {
+  animation: app-route-enter 380ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes app-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.dashboard-intro,
+.dashboard-enter,
+.dashboard-stats > * {
+  animation: dashboard-rise-in 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.dashboard-stats > *:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.dashboard-stats > *:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.dashboard-stats > *:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.dashboard-panels {
+  animation-delay: 100ms;
+}
+
+.dashboard-transactions {
+  animation-delay: 180ms;
+}
+
+.dashboard-stat {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.dashboard-stat-balance::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--brand-gradient);
+  content: "";
+}
+
+.dashboard-stat::after {
+  position: absolute;
+  right: -2.5rem;
+  bottom: -3rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(30 64 175 / 8%), transparent 70%);
+  content: "";
+  pointer-events: none;
+  transition: transform 260ms ease, opacity 260ms ease;
+}
+
+.dashboard-stat:hover {
+  transform: translateY(-4px);
+  border-color: rgb(30 64 175 / 22%);
+  box-shadow: 0 16px 34px rgb(30 64 175 / 10%);
+}
+
+.dashboard-stat:hover::after {
+  transform: scale(1.35);
+}
+
+.dashboard-action {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.dashboard-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgb(30 64 175 / 18%);
+}
+
+.dashboard-panel {
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.dashboard-panel:hover {
+  border-color: rgb(30 64 175 / 16%);
+  box-shadow: 0 14px 34px rgb(30 64 175 / 7%);
+}
+
+.bg-gray-50 {
+  background-color: var(--surface-muted);
+}
+
+.text-\[\#176B45\] {
+  color: var(--brand-royal);
+}
+
+.bg-\[\#176B45\] {
+  background: var(--brand-gradient);
+}
+
+[class~="hover:bg-[#125737]"]:hover,
+[class~="hover:bg-[#125737]"]:focus-visible {
+  filter: brightness(0.92);
+}
+
+[class~="focus-visible:outline-[#176B45]"]:focus-visible {
+  outline-color: var(--brand-royal);
+}
+
+.dashboard-transactions tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.dashboard-transactions tbody tr:hover {
+  background-color: #f5faf7;
+}
+
+@keyframes dashboard-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {

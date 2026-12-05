@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/browser";
 
 export default function ForgotPasswordPage() {
@@ -24,9 +25,17 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#eef4f0] px-4">
-      <form onSubmit={submit} className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
-        <h1 className="text-2xl font-bold text-[#176B45]">Pemulihan Kata Sandi</h1>
+    <main className="auth-page relative grid min-h-screen place-items-center bg-[#eef4f0] px-4">
+      <form onSubmit={submit} className="auth-card w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+        <div className="mb-5 flex items-center gap-3">
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-gray-100 bg-white p-1.5 shadow-sm">
+            <Image src="/logo-sekolah.png" alt="Logo MI Islamiyah 2 Penganten" width={48} height={48} className="h-full w-full object-contain" />
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">SIMAKU</p>
+            <h1 className="text-xl font-bold text-[#176B45]">Pemulihan Kata Sandi</h1>
+          </div>
+        </div>
         <p className="mt-2 text-sm text-gray-600">Masukkan email akun Anda untuk menerima tautan pemulihan.</p>
         <input
           type="email"

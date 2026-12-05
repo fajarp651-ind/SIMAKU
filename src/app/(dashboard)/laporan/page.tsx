@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import { ReportActions } from "@/components/reports/report-actions";
-import { formatRupiah } from "@/components/dashboard/finance-chart";
+import { formatRupiah } from "@/lib/format";
 
 export default async function ReportPage({ searchParams }: { searchParams: Promise<{ awal?: string; akhir?: string }> }) {
   const { awal, akhir } = await searchParams;
@@ -43,7 +44,14 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
         <button className="h-10 rounded-lg bg-[#176B45] px-5 text-sm font-semibold text-white">Tampilkan</button>
       </form>
       <section className="print-area rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-        <div className="border-b pb-5 text-center"><h2 className="text-xl font-bold">{school?.school_name || "MI Islamiyah 2 Penganten"}</h2><p className="mt-1 font-semibold">Laporan Keuangan Gabungan</p><p className="mt-1 text-sm text-gray-500">{period}</p></div>
+        <div className="flex items-center justify-center gap-4 border-b pb-5">
+          <Image src="/logo-sekolah.png" alt="Logo MI Islamiyah 2 Penganten" width={80} height={80} className="h-16 w-16 shrink-0 object-contain print:h-20 print:w-20" />
+          <div className="text-center">
+            <h2 className="text-xl font-bold">{school?.school_name || "MI Islamiyah 2 Penganten"}</h2>
+            <p className="mt-1 font-semibold">Laporan Keuangan Gabungan</p>
+            <p className="mt-1 text-sm text-gray-500">{period}</p>
+          </div>
+        </div>
         <div className="grid gap-3 py-5 sm:grid-cols-4">
           <div><p className="text-xs text-gray-500">Saldo Awal</p><p className="mt-1 font-bold">{formatRupiah(initialBalance)}</p></div>
           <div><p className="text-xs text-gray-500">Total Pemasukan</p><p className="mt-1 font-bold text-green-700">{formatRupiah(income)}</p></div>

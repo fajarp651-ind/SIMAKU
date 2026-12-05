@@ -53,6 +53,12 @@ Unggah proyek ke layanan Node.js seperti Vercel atau server sekolah, lalu isi va
 - Untuk backup manual, gunakan Supabase CLI atau `pg_dump` melalui koneksi database yang aman.
 - Simpan backup di lokasi aman dengan akses terbatas.
 
+## Mengelola Transaksi
+
+- Pengguna harus masuk terlebih dahulu untuk membuka dasbor dan halaman aplikasi.
+- Ubah transaksi pemasukan atau pengeluaran dari tombol **Ubah** di daftar transaksi.
+- Tombol **Hapus** membatalkan transaksi dan mengeluarkannya dari perhitungan saldo, tetapi catatan tetap disimpan di riwayat audit demi jejak keuangan. Transaksi yang dibatalkan tidak dapat diubah kembali.
+
 ## Keamanan
 
 Database dilindungi Row Level Security. Bukti transaksi disimpan pada bucket privat dan diakses menggunakan signed URL. Operasi transaksi menggunakan fungsi PostgreSQL serta pemeriksaan saldo dan locking server.

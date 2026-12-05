@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { formatRupiah } from "@/components/dashboard/finance-chart";
+import { formatRupiah } from "@/lib/format";
 
 export default async function TransactionsPage() {
   const supabase = await createClient();

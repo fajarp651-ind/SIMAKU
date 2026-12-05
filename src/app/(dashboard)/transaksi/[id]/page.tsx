@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { formatRupiah } from "@/components/dashboard/finance-chart";
+import { formatRupiah } from "@/lib/format";
 import { TransactionActions } from "@/components/transactions/transaction-actions";
 
 export default async function TransactionDetailPage({ params }: { params: Promise<{ id: string }> }) {
